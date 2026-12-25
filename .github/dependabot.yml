@@ -14,12 +14,6 @@ updates:
     schedule:
       interval: "weekly"
     ignore:
-      # The 10.x preset requires conventional-changelog-writer@9+, but
-      # @semantic-release/release-notes-generator still depends on ^8.0.0.
-      # Pairing them silently drops every commit from the release notes.
-      # Remove this once release-notes-generator ships a writer 9 dependency.
-      - dependency-name: "conventional-changelog-conventionalcommits"
-        update-types: ["version-update:semver-major"]
       # Mocha 12 declares engines "^20.19.0 || >=22.12.0" and uses import
       # attributes, so it cannot run on Node 16 or 18 — both of which are still
       # in the CI test matrix (see also @tsconfig/node16). Taking the major would
