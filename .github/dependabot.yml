@@ -28,6 +28,12 @@ updates:
       # floor is deliberately raised, not as a routine dependency bump.
       - dependency-name: "mocha"
         update-types: ["version-update:semver-major"]
+      # typescript-eslint 8.x supports "typescript >=4.8.4 <6.1.0", so TypeScript 7
+      # fails `npm ci` with a peer conflict. Forcing the install doesn't help:
+      # typescript-eslint refuses to load and ts-node crashes, breaking lint and
+      # tests. Remove this once both tools support TypeScript 7.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
     groups:
       release-tools:
         patterns:
