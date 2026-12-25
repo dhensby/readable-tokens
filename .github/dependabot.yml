@@ -14,12 +14,6 @@ updates:
     schedule:
       interval: "weekly"
     ignore:
-      # The 10.x preset requires conventional-changelog-writer@9+, but
-      # @semantic-release/release-notes-generator still depends on ^8.0.0.
-      # Pairing them silently drops every commit from the release notes.
-      # Remove this once release-notes-generator ships a writer 9 dependency.
-      - dependency-name: "conventional-changelog-conventionalcommits"
-        update-types: ["version-update:semver-major"]
       # Mocha 12 declares engines "^20.19.0 || >=22.12.0" and uses import
       # attributes, so it cannot run on Node 16 or 18 — both of which are still
       # in the CI test matrix (see also @tsconfig/node16). Taking the major would
@@ -27,6 +21,12 @@ updates:
       # claiming support for runtimes it never tests. Move this when the support
       # floor is deliberately raised, not as a routine dependency bump.
       - dependency-name: "mocha"
+        update-types: ["version-update:semver-major"]
+      # typescript-eslint 8.x supports "typescript >=4.8.4 <6.1.0", so TypeScript 7
+      # fails `npm ci` with a peer conflict. Forcing the install doesn't help:
+      # typescript-eslint refuses to load and ts-node crashes, breaking lint and
+      # tests. Remove this once both tools support TypeScript 7.
+      - dependency-name: "typescript"
         update-types: ["version-update:semver-major"]
     groups:
       release-tools:
